@@ -3,7 +3,7 @@
 <title>Скажи спасибо коллеге</title>
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Скажи спасибо коллеге">
-<meta property="og:description" content="Открывайте подарки коллег и наряжайте ёлку">
+<meta property="og:description" content="Нажмите на имя, прочитайте, кому коллега говорит спасибо, и нарядите ёлку">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@800&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -27,30 +27,27 @@ h1{margin:0;font:800 clamp(27px,4.7vw,58px)/1.18 Unbounded,Inter,sans-serif;lett
 h1 span{color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-background-clip:text;background-clip:text;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60V44C54 56 48 54 43 45S32 38 27 50 15 60 10 47 3 40 0 44Z' fill='%23fff'/%3E%3C/svg%3E"),linear-gradient(#a5d8ff,#63b8fa);background-size:1em 100%,100% 100%;background-repeat:repeat-x,no-repeat}
 #say{margin:8px 0 0;font-size:clamp(16px,1.5vw,19px);font-weight:500;min-height:1.5em;text-wrap:balance}
-#play{position:relative;flex:1;width:100%;max-width:1320px;margin:auto;padding:6px 20px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px) minmax(0,1fr);gap:0 14px;align-items:center}
-.side{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 6px}
-.side .p{width:calc(33.3% - 6px);max-width:150px}
-.p{background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;border-radius:16px;touch-action:manipulation}
-.p .b{position:relative;width:min(100%,104px);display:block}
-.p .b>.av{position:relative;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
-.p .b::before{content:"";position:absolute;left:-7%;right:-7%;bottom:-5%;height:24%;border-radius:50%;background:#fff;box-shadow:inset 0 -5px 0 #cfe3f6}
-.p:hover .av{transform:translateY(-9px) rotate(-3deg)}
-.p .gift{position:absolute;right:-13%;bottom:-7%;width:50%;transition:transform .25s}
-.p:hover .gift{transform:scale(1.14) rotate(5deg)}
-.p b{margin-top:12px;color:#fff;font-size:15px;font-weight:600;line-height:1.25}
+#play{position:relative;flex:1;width:100%;max-width:1180px;margin:auto;padding:6px 20px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,470px) minmax(0,1fr);gap:0 14px;align-items:end}
+.side{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),auto);grid-auto-columns:minmax(0,1fr);gap:9px 8px;align-self:center;width:100%;max-width:270px}#L{justify-self:end}#R{justify-self:start}
+.p{min-height:clamp(34px,4.9vh,46px);padding:4px 13px;display:flex;align-items:center;border-radius:12px;color:#fff;font-size:clamp(15px,1.12vw,17px);line-height:1.2;text-align:left;touch-action:manipulation;
+ background:linear-gradient(var(--c),var(--c)) no-repeat 0 0/0 100% #ffffff21;box-shadow:inset 0 0 0 1px #ffffff2e;transition:background-size .55s ease-out,background-color .15s,transform .15s,color .2s .15s}
+.p:hover{background-color:#ffffff42;transform:translateY(-2px)}
+.p:active{transform:scale(.97)}
+.p.done{background-size:100% 100%;color:var(--t);box-shadow:none}
+.p b{font-weight:600}
 .av{display:block;width:100%;height:auto;overflow:visible}
-#tree{display:block;width:100%;height:auto;max-height:min(66vh,640px);min-height:420px;overflow:visible}
-#tree .slot{fill:#0d3e6c;fill-opacity:.35;stroke:#bfe0fb;stroke-width:1.6;stroke-dasharray:4 4}
+#tree{display:block;width:100%;height:auto;max-height:min(calc(100vh - 215px),680px);min-height:400px;margin-bottom:10px;overflow:visible}
+#tree .slot{fill:none;stroke:none;stroke-width:0}
 #tree .toy{cursor:pointer;transform-box:fill-box;transform-origin:50% 0}
 .pop{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pop{from{transform:scale(0)}}
 .lit{animation:tw 1.6s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.55}}
 #halo{opacity:0;transition:opacity .8s}.win #halo{opacity:1}
-#fly{position:fixed;left:0;top:0;width:60px;z-index:9;pointer-events:none}
+#fly{position:fixed;left:0;top:0;width:40px;z-index:9;pointer-events:none}
 .btn{background:var(--btn);color:#fff;border-radius:8px;padding:0 22px;font-weight:600}
 .btn:hover{background:var(--navy)}
-#again{background:#fff;color:#0f3d69;margin-top:10px}#again:hover{background:#d5e9fb}
+#say{display:inline-block;vertical-align:middle}#again{background:#fff;color:#0f3d69;margin:6px 0 0 14px;vertical-align:middle}#again:hover{background:#d5e9fb}
 dialog{border:0;padding:0;width:min(var(--dw,600px),calc(100vw - 24px));max-height:90vh;max-height:90dvh;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column;animation:up .35s cubic-bezier(.3,1.4,.5,1)}
 @keyframes up{from{transform:translateY(40px) scale(.9);opacity:0}}
@@ -66,14 +63,16 @@ dialog :focus-visible{outline-color:var(--navy);box-shadow:none}
 #notes{overflow:auto;padding:20px 24px 0;align-content:start;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 #notes article{background:#edf5fd;border-radius:16px;padding:16px 18px}
 #notes h3{margin:0;font-size:17px;line-height:1.25;font-weight:700}
+#notes small{display:block;margin-top:3px;font-size:14px;color:#4d5a66}
 #notes p{margin:6px 0 0;white-space:pre-line;overflow-wrap:anywhere}
 #notes.one p{font-size:17px}
 .ft{flex:none;padding:12px 24px 20px}.ft .btn{display:block;width:100%;min-height:50px}
-@media(max-width:900px){
- #play{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:14px 4px;padding:4px 12px 28px;align-items:flex-start}
- .side{display:contents}.side .p{width:max(calc(25% - 4px),0px);max-width:104px}.p .b{width:70px}.p b{font-size:13.5px}
- #mid{flex:0 0 100%;order:-1}#tree{min-height:0;height:clamp(270px,38vh,400px)}.hd{padding-inline:16px}#notes{padding:14px 14px 0}.ft{padding:12px 14px 14px}
+@media(max-width:1120px){
+ #play{grid-template-columns:1fr 1fr;gap:10px 8px;padding:4px 12px 28px;align-items:start;max-width:620px}
+ #mid{grid-column:1/-1;order:-1}.side{align-self:start}.p{min-height:44px}
+ #tree{margin:0;max-height:none;min-height:0;height:clamp(340px,50vh,520px)}.hd{padding-inline:16px}#notes{padding:14px 14px 0}.ft{padding:12px 14px 14px}
 }
+@media(max-width:760px){.side{grid-auto-flow:row;grid-template-rows:none}.p{padding:5px 11px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.flake{top:var(--y)}}
 </style></head><body>
 <main>
@@ -122,7 +121,32 @@ const T=[
 ["Денис Папин",["Владимир Григорян"],"Вова, спасибо за поддержку с первых дней работы в компании, за готовность помочь и поделиться опытом. Отдельное спасибо за доверие и возможность самостоятельно решать сложные и интересные задачи!"],
 ["Татьяна",["Виктория Салова"],"Вика, ты с нами недавно, но твой вклад, твою компетентность, старания и отзывчивость невозможно не заметить! Ты большая молодец, я очень рада, что ты с нами ❤️ Спасибо тебе!"],
 ["Юрий Сороко",["Виктор Казанцев"],"за терпение и организацию комфортных условий труда"],
-["Татьяна",["София Лесь"],"Софья, ты классная, на тебя можно положиться! Спасибо тебе за твой позитив, открытость и тепло, которое ты излучаешь! С твоим приходом наш офис стал ещё лучше и краше. Спасибо тебе за это 🌷"]
+["Татьяна",["София Лесь"],"Софья, ты классная, на тебя можно положиться! Спасибо тебе за твой позитив, открытость и тепло, которое ты излучаешь! С твоим приходом наш офис стал ещё лучше и краше. Спасибо тебе за это 🌷"],
+["Алексей Смирнов", ["Алина Самохвалова"], "Спасибо за вкусный утренний кофе! И за весёлую атмосферу в офисе. Ты делаешь рабочие дни приятнее =)"],
+["Иван Дейнекин", ["Максим Плесков"], "За небывалую силу духа и стремление побеждать!"],
+["Иван Дейнекин", ["Тимур Шакиров"], "За небывалую силу духа и стремление побеждать!"],
+["Иван Дейнекин", ["Мария Васильева"], "Ты лучшая ;)"],
+["Елена Балдина", ["Dream team"], "При любых обстоятельствах - моя личная поддержка и опора!"],
+["Виктор Казанцев", ["Елена Балдина"], "Спасибо за отзывчивость и готовность помочь в самых комплексных вопросах со сложными Заказчиками. За высокую планку профессиональных качеств, которая заставляет нас быть лучше."],
+["Александр Шмарук", ["QA-команда"], "Спасибо за бессонные ночи, бесконечные релизы, взаимовыручку и командный дух!"],
+["Кирилл Зорин", ["Алина Самохвалова"], "Благодарю тебя,мерси, спасибо, что ты есть !"],
+["Тайный коллега", ["Виктор Казанцев"], "Хочу поблагодарить за помощь в работе, дельные советы и поддержку, когда было непросто. Работать с ним — одно удовольствие!"],
+["Тайный коллега", ["Юрий Сороко"], "За терпение к бесконечным сборкам, профессионализм и позитив)"],
+["Владимир Григорян", ["Денис Папин"], "Денис, благодарю тебя за прекрасную работу и значимый вклад в общее дело в этом году! Особенно хочу отметить твою помощь в сложные моменты - вовлечённость и готовность поддержать сыграли большую роль. Рассчитываю на дальнейшую плодотворную и слаженную работу!"],
+["Владимир Григорян", ["Андрей Денисов"], "Андрей, спасибо за этот год! Твои задачи всегда неожиданные и заставляют подумать). Благодарю за доверие, интересные проекты и возможность развиваться."],
+["Владимир Григорян", ["Екатерина Обухова"], "Катя, спасибо за этот год! Я уверен, ты справишься с любой задачей) Ценю твою ответственность и помощь."],
+["Владимир Григорян", ["Александр Осипов"], "Саша, спасибо за работу! Ты умеешь не терять позитив, даже когда все в огне) Твоя старательность и вовлечённость заметны - с тобой всегда спокойнее."],
+["Владимир Григорян", ["Сергей Дубровский"], "Серёжа, спасибо за этот год! С тобой всегда интересно и весело - и в работе, и в общении. Отдельное спасибо за то, что готов обсуждать идеи в любое время)"],
+["Владимир Григорян", ["Алексей Замащиков"], "Лёша, спасибо за год! Ты надёжен и в работе, и по-человечески. Когда что-то горит - ты всегда на связи и решаешь вопрос. Ценю и профессионально, и как личность)"],
+["Владимир Григорян", ["Никита Васильков"], "Никита, спасибо за этот год! Твоя внимательность и умение замечать то, что другие пропускают, не раз выручали. Ценю, что на тебя всегда можно положиться."],
+["Владимир Григорян", ["Александр Громадин"], "Александр, спасибо за этот год! Твоя ответственность и погружённость во все процессы очень помогали - ты всегда в курсе, что происходит. Ценю твою вовлечённость и умение решать проблемы."],
+["Владимир Григорян", ["Алексей Смирнов"], "Лёша, спасибо за уходящий год! Много раз именно твое участие помогало решить задачи, которые казались тупиковыми. Спасибо за отзывчивость и готовность помогать)"],
+["Владимир Григорян", ["Максим Коровин"], "Максим, спасибо за год! Ценю твою стабильность и то, что на тебя всегда можно положиться)"],
+["Владимир Григорян", ["Саид Гаджиев"], "Саид, спасибо за этот год! Твоя поддержка и внимание к людям ощущаются даже в простых рабочих вопросах. Спасибо, что всегда находишь время выслушать и помочь)"],
+["Владимир Григорян", ["Андрей Ильющенков"], "Андрей, благодарю за год! Всегда выручаешь и работаешь не покладая рук. Желаю счастливого 2027 года!"],
+["Владимир Григорян", ["Иван Дейнекин"], "Ваня, спасибо за уходящий год! Пусть всё в жизни едет так же быстро и надёжно, как Porsche 911)"],
+["Владимир Григорян", ["Михаил Ефремов"], "Миша, спасибо за этот год! И отдельное спасибо за веселые прогулки по Москве) Ценю, что не бросаешь в сложных и запутанных вопросах и всегда помогаешь найти решение."],
+["Владимир Григорян", ["Михаил Егоров"], "Михаил, спасибо за уходящий год! Благодарю за доверие, интересные большие проекты и возможность расти. Ценю, что даёшь шанс попробовать себя в чём-то новом)"]
 ].map(([from,to,text],i)=>({from,to,text,i,c:["#ffffff","#e3f0fd","#cfe5fb"][i%3]}));
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -137,24 +161,32 @@ function av(name){
   const hat=[`<path d="M52 66C60 18 108-4 158 22c-18 4-20 22-12 46Z" fill="${hc}"/><rect x="42" y="56" width="116" height="23" rx="11.5" fill="#fff"/><circle cx="162" cy="26" r="13" fill="#fff"/>`,`<path d="M46 72a54 50 0 0 1 108 0Z" fill="${hc}"/><path d="M82 26v40M100 22v44M118 26v40" stroke="#ffffff55" stroke-width="6"/><rect x="40" y="60" width="120" height="21" rx="9" fill="${d}"/><circle cx="100" cy="17" r="15" fill="#fff"/>`,`<path d="M30 108a70 72 0 0 1 140 0" fill="none" stroke="${hc}" stroke-width="11"/><rect x="16" y="94" width="25" height="42" rx="12" fill="${hc}"/><rect x="159" y="94" width="25" height="42" rx="12" fill="${hc}"/>`,`<path d="M100 54 66 34v38ZM100 54l34-20v38Z" fill="${hc}" stroke="${hc}" stroke-width="7" stroke-linejoin="round"/><circle cx="100" cy="53" r="10" fill="#fff"/>`][(k*3+(k>>2))%4];
   return `<svg class="av" viewBox="0 0 200 205" aria-hidden="true">${ears}<path d="M100 46c52 0 78 34 78 78 0 48-30 74-78 74s-78-26-78-74c0-44 26-78 78-78Z" fill="${b}"/><path d="M178 124c0 48-30 74-78 74-34 0-59-13-71-38 62 24 122 4 137-82 8 13 12 28 12 46Z" fill="${d}" opacity=".6"/><g fill="#ff6b6b" opacity=".45"><ellipse cx="52" cy="136" rx="11" ry="7"/><ellipse cx="148" cy="136" rx="11" ry="7"/></g><g fill="${I}">${eyes}${mouth}</g>${hat}</svg>`;
 }
-const P=[...new Set(T.map(t=>t.from))],N=P.length,done=[];let cur=-1;
+const team=n=>/^(тайный|татьяна)/i.test(n),key=n=>/^тайный/i.test(n)?"яя":team(n)?n:n.split(" ").pop();
+const P=[...new Set(T.map(t=>t.from))].sort((a,b)=>key(a).localeCompare(key(b),"ru")||a.localeCompare(b,"ru")),N=P.length,done=[];let cur=-1;
 const dlg=$("#dlg"),NS="http://www.w3.org/2000/svg";
 
 // Подарки
 const GC=[["#f23a36","#cc2523","#fff"],["#fff","#d3e5f6","#ff3a36"],["#8ecbfb","#5aa9e8","#fff"]];
-const gift=([c,d,l])=>`<svg class="gift" viewBox="0 0 100 104" aria-hidden="true"><path d="M10 42H90V100H10Z" fill="${c}"/><path d="M64 42H90V100H64Z" fill="${d}"/><path d="M4 30H96V48H4Z" fill="${c}"/><path d="M64 30H96V48H64Z" fill="${d}"/><path d="M42 30H58V100H42Z" fill="${l}"/><path d="M50 29C20 33 20 4 36 6c9 1 14 12 14 23C50 18 55 7 64 6c16-2 16 27-14 23Z" fill="none" stroke="${l}" stroke-width="7" stroke-linejoin="round"/></svg>`;
-const man=(n,i)=>`<button class="p" data-i="${i}" aria-label="${esc(n)}: открыть подарок"><span class="b">${av(n)}${gift(GC[i%3])}</span><b>${esc(n)}</b></button>`;
-const half=Math.ceil(N/2);
+const BC=[["#f5322e","#c81f1f"],["#ffffff","#c9def1"],["#a9d6fb","#74b5ea"]];
+const PC=[["#d92722","#fff"],["#ffffff","#0f3d69"],["#a9d6fb","#0f3d69"]];
+const ball=i=>`<path d="M-3-15h6v5h-6Z" fill="#d7e8f7"/><circle r="11.5" fill="${BC[i%3][0]}" stroke="#114b7f" stroke-opacity=".4"/><path d="M11.500 0A11.500 11.500 0 0 1-9.500 6.500Q4 8 8.500-7.700A11.500 11.500 0 0 1 11.500 0Z" fill="${BC[i%3][1]}"/><path d="M-6.500-3.500A7.500 7.500 0 0 1-2-7.200" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".8"/>`;
+const label=n=>{const w=n.split(" ");return team(n)||w.length<2?`<b>${esc(n)}</b>`:`<b>${esc(w.pop())}</b> ${esc(w.join(" "))}`};
+const man=(n,i)=>`<button class="p" data-i="${i}" style="--c:${PC[i%3][0]};--t:${PC[i%3][1]}" aria-label="${esc(n)}: прочитать спасибо"><span>${label(n)}</span></button>`;
+const half=Math.ceil(N/2);$("#play").style.setProperty("--r",half);
 $("#L").innerHTML=P.slice(0,half).map(man).join("");
 $("#R").innerHTML=P.slice(half).map((n,i)=>man(n,i+half)).join("");
 const btn=i=>document.querySelector(`.p[data-i="${i}"]`);
 
 // Ёлка: место для игрушки каждого дарителя
-const S=[[0,118],[-29,163],[29,163],[-27,212],[27,212],[-68,258],[0,260],[68,258],[-32,312],[32,312],[-104,358],[-36,362],[36,362],[104,358],[-100,440],[0,424],[100,440]];
-while(S.length<N)S.push([(S.length%5-2)*52,466]);
 const tiers=[[300,488,188],[205,388,152],[115,283,114],[46,184,74]];
 const tier=([t,y,w])=>`<path d="M200 ${t}Q${200+w*.5} ${y-38} ${200+w} ${y}Q200 ${y+30} ${200-w} ${y}Q${200-w*.5} ${y-38} 200 ${t}Z" fill="#2b86d1"/><path d="M200 ${t}Q${200+w*.5} ${y-38} ${200+w} ${y}Q${200+w*.6} ${y+13} ${200+w*.2} ${y+15}Q${200+w*.4} ${y-50} 200 ${t}Z" fill="#1c69ad"/><path d="M${200-w} ${y}Q${200-w*.5} ${y-38} ${200-w*.16} ${t+(y-t)*.34}Q${200-w*.34} ${y-34} ${200-w*.46} ${y-15}Q${200-w*.6} ${y-24} ${200-w*.68} ${y-4}Q${200-w*.84} ${y-12} ${200-w} ${y}Z" fill="#fff"/>`;
 const bulbs=[];[[178,60],[278,98],[382,134],[484,166]].forEach(([y,w])=>{for(let k=-4;k<=4;k++)bulbs.push([200+k/4*w,y+15*(1-(k/4)**2)-3])});
+const S=[],spots=[];
+for(let y=118;y<478;y+=6)for(let x=20;x<=380;x+=6){
+  const ok=tiers.some(([t,b,w])=>{const k=(Math.abs(x-200)+15)/w;return k<1&&y>(1-k)**2*t+2*k*(1-k)*(b-38)+k*k*b+3&&y<b-6});
+  if(ok&&bulbs.every(([u,v])=>Math.hypot(u-x,v-y)>18))spots.push([x-200,y,1e9]);
+}
+for(let c=spots.find(p=>p[0]==4&&p[1]>320)||spots[0];S.length<N&&c;){S.push(c);spots.forEach(p=>p[2]=Math.min(p[2],Math.hypot(p[0]-c[0],p[1]-c[1])));c=spots.reduce((a,p)=>p[2]>a[2]?p:a)}
 const LOGO=`<path d="M2.4 6.6H8.4V11.9H2.4Z"/><path d="M6.63 15.14C7.58 15.14 8.36 15.92 8.36 16.87V27.32C8.36 27.89 8.82 28.36 9.39 28.36H10.96V33.39H0V28.36H1.43C2 28.36 2.46 27.89 2.46 27.32V20.28H0V15.14Z"/><path d="M30.9053 6.74707C31.7632 6.74732 32.459 7.44276 32.459 8.30078V27.3193C32.459 27.9867 32.9996 28.5282 33.667 28.5283H35.0654V33.2178H26.9121V30.8506L26.6074 31.2158C25.0322 33.1008 23.0897 33.2529 21.2051 33.2529C16.3465 33.2529 12.3799 28.9022 12.3799 23.499C12.38 18.0959 16.3466 13.7452 21.2051 13.7451C22.2335 13.7451 23.0432 13.8148 23.8643 14.1201C24.686 14.4257 25.5329 14.9734 26.624 15.9512L26.9121 16.209V10.6865H24.4482V6.74707H30.9053ZM22.5977 18.4707C20.0923 18.4707 18.1045 20.8276 18.1045 23.6777C18.1045 26.5279 20.0923 28.8847 22.5977 28.8848C25.103 28.8848 27.0908 26.5279 27.0908 23.6777C27.0908 20.8276 25.103 18.4707 22.5977 18.4707Z"/><path d="M43.6351 14.4654H38.4219V10.7179C38.4219 8.4294 40.2771 6.57422 42.5655 6.57422H54.4185V11.8231H59.846V16.3197C59.846 19.7524 57.0632 22.5352 53.6305 22.5352H45.3616C44.4081 22.5352 43.6351 23.3081 43.6351 24.2617V28.4625H59.846V33.2472H38.4219V23.3946C38.4219 19.9619 41.2046 17.1791 44.6374 17.1791H52.692C53.6455 17.1791 54.4185 16.4061 54.4185 15.4526V11.8231H44.671C44.0989 11.8231 43.6351 12.2869 43.6351 12.859V14.4654Z"/>`;
 const star="m200 4 13 27 30 4-22 21 5 30-26-14-26 14 5-30-22-21 30-4Z";
 function tree(fresh){
@@ -163,38 +195,39 @@ function tree(fresh){
   $("#tree").innerHTML=`<g id="halo" fill="#fff" ><circle cx="200" cy="46" r="92" opacity=".12"/><circle cx="200" cy="46" r="66" opacity=".16"/></g><ellipse cx="200" cy="528" rx="128" ry="15" fill="#cfe3f6"/><path d="M178 486h44v40q-22 9-44 0Z" fill="#0a3157"/>${tiers.map(tier).join("")}
   ${bulbs.map(([x,y],i)=>{const k=bulbs.length-1-i;return`<ellipse cx="${x}" cy="${y}" rx="5" ry="7" fill="${k<lit?["#ffe9a8","#ff5a55","#fff"][i%3]:"#0f4272"}"${k<lit?` class="lit" style="animation-delay:${-(i%5)*.4}s"`:""}/>`}).join("")}
   <g transform="translate(200 50) scale(1.55) translate(-200 -50)"><path d="${star}" fill="#f5322e" stroke="#fff" stroke-width="${win?3.5:0}" stroke-linejoin="round"/></g><g transform="translate(200 48.5) scale(.76) translate(-30 -20)" fill="#fff">${LOGO}</g>
-  ${S.slice(0,N).map(([x,y],s)=>{const i=done[s];return i===undefined?`<circle class="slot" cx="${200+x}" cy="${y}" r="17"/>`:`<g transform="translate(${200+x-24} ${y-25})"><g class="toy${s===fresh?" pop":""}" data-i="${i}"><title>${esc(P[i])}</title><path d="M24-5v9" stroke="#fff" stroke-width="2"/><circle cx="24" cy="26" r="25" fill="#0f4272"/><circle cx="24" cy="26" r="25" fill="none" stroke="#fff" stroke-width="2.5"/>${av(P[i]).replace("<svg ",'<svg x="5" y="6" width="38" height="39" ')}</g></g>`}).join("")}`;
-  $("#say").textContent=win?"Ёлка наряжена! Спасибо всем, кто сказал спасибо":done.length?`На ёлке ${done.length} из ${N}. Открывайте следующий подарок`:"Открывайте подарки коллег и наряжайте ёлку";
+  ${S.map(([x,y],s)=>{const i=done[s];return i===undefined?`<circle class="slot" cx="${200+x}" cy="${y}" r="12"/>`:`<g transform="translate(${200+x} ${y}) scale(1.2)"><g class="toy${s===fresh?" pop":""}" data-i="${i}"><title>${esc(P[i])}</title>${ball(i)}</g></g>`}).join("")}`;
+  $("#say").textContent=win?"Ёлка наряжена! Спасибо всем, кто сказал спасибо":done.length?`На ёлке ${done.length} из ${N}. Читайте следующее спасибо`:"Нажмите на имя, прочитайте спасибо и нарядите ёлку";
   $("#again").hidden=!win;
 }
 
 function open(i){
-  cur=i;const n=T.filter(t=>t.from==P[i]),g=GC[i%3];
+  hang();cur=i;const n=T.filter(t=>t.from==P[i]),g=GC[i%3];
   dlg.style.setProperty("--dw",n.length>1?"800px":"600px");
   dlg.innerHTML=`<div class="hd"><div class="who">${av(P[i])}<svg class="box" viewBox="0 0 118 50" aria-hidden="true"><path d="M8 8H110V50H8Z" fill="${g[0]}"/><path d="M78 8H110V50H78Z" fill="${g[1]}"/><path d="M2 2H116V15H2Z" fill="${g[0]}"/><path d="M78 2H116V15H78Z" fill="${g[1]}"/><path d="M50 2H68V50H50Z" fill="${g[2]}"/></svg></div><h2 id="dn">${esc(P[i])}<small>говорит спасибо</small></h2></div>
   <div id="notes" class="${n.length==1?"one":""}" tabindex="0" role="group" aria-label="Слова спасибо">${n.map(t=>`<article><h3>${esc(t.to.join(" и "))}</h3><p>${esc(t.text)}</p></article>`).join("")}</div>
   <div class="ft"><button class="btn" id="shut">${done.includes(i)?"Закрыть":"Повесить на ёлку"}</button></div>`;
   $("#shut").onclick=()=>dlg.close();
-  dlg.showModal();$("#notes").scrollTop=0;
+  dlg.showModal();$("#notes").scrollTop=0;const h=$("#dn");h.tabIndex=-1;h.style.outline="none";h.style.boxShadow="none";h.focus();
 }
 // Игрушка появляется на ёлке после закрытия письма
-dlg.addEventListener("close",()=>{
+function hang(){
   const i=cur;cur=-1;
   if(i>=0&&!done.includes(i)){
-    const s=done.length,b=btn(i),a=b.querySelector(".b").getBoundingClientRect();
-    b.classList.add("done");b.querySelector(".gift").remove();b.setAttribute("aria-label",P[i]+": прочитать ещё раз");
+    const s=done.length,b=btn(i);if(!s&&innerWidth<=1120)$("main").scrollIntoView();const a=b.getBoundingClientRect();
+    b.classList.add("done");b.setAttribute("aria-label",P[i]+": прочитать ещё раз");
     const land=()=>{tree(s);if(done.length==N)party()};
     done.push(i);
     const z=$("#tree").querySelectorAll(".slot")[0].getBoundingClientRect();
     if(calm||!b.animate)land();
-    else{const f=document.createElement("div");f.id="fly";f.innerHTML=av(P[i]);document.body.append(f);
-      const at=(r,k)=>`translate(${r.left+r.width/2-30}px,${r.top+r.height/2-30}px) scale(${k})`,m={left:(a.left+z.left)/2,top:Math.min(a.top,z.top)-70,width:40,height:40};
-      f.animate([{transform:at(a,1.5)},{transform:at(m,1.2)+" rotate(180deg)"},{transform:at(z,.7)+" rotate(360deg)"}],{duration:750,easing:"ease-in-out"}).onfinish=()=>{f.remove();land()}}
+    else{const f=document.createElement("div");f.id="fly";f.innerHTML=`<svg viewBox="-20 -20 40 40">${ball(i)}</svg>`;document.body.append(f);
+      const at=(r,k)=>`translate(${r.left+r.width/2-20}px,${r.top+r.height/2-20}px) scale(${k})`,m={left:(a.left+z.left)/2,top:Math.min(a.top,z.top)-70,width:40,height:40};
+      f.animate([{transform:at(a,.6)},{transform:at(m,1.5)},{transform:at(z,1)}],{duration:750,easing:"ease-in-out"}).onfinish=()=>end();let over=false;const end=()=>{if(!over){over=true;f.remove();land()}};setTimeout(end,1000)}
   }
-});
+}
+dlg.addEventListener("close",()=>{if(!dlg.open)hang()});
 dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
 $("#play").onclick=e=>{const b=e.target.closest("[data-i]");if(b)open(+b.dataset.i)};
-$("#again").onclick=()=>{done.length=0;P.forEach((n,i)=>{const b=btn(i);b.classList.remove("done");b.setAttribute("aria-label",n+": открыть подарок");b.querySelector(".gift")||b.querySelector(".b").insertAdjacentHTML("beforeend",gift(GC[i%3]))});tree()};
+$("#again").onclick=()=>{done.length=0;P.forEach((n,i)=>{const b=btn(i);b.classList.remove("done");b.setAttribute("aria-label",n+": прочитать спасибо")});tree()};
 
 // Снег, гирлянда, дальние ёлки
 const flake=`<svg viewBox="-12 -12 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none">${[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a})" d="M0 0V-10.5M-3-8.5 0-5.5 3-8.5"/>`).join("")}</g></svg>`;
@@ -208,7 +241,7 @@ function garland(){
     for(let j=1;j<5;j++){const t=j/5,x=(i+t)*s,y=4+100*t*(1-t);b+=`<rect x="${x-3}" y="${y-2}" width="6" height="7" fill="#0c355c"/><ellipse cx="${x}" cy="${y+12}" rx="6.5" ry="9" fill="${["#fff","#ff4a45","#a9d6fb","#fff"][(i*4+j)%4]}"/>`}}
   $("#garland").innerHTML=`<path d="${p}" fill="none" stroke="#0c355c" stroke-width="2.5"/>${b}`;
 }
-snow(24);tree();
+snow(14);tree();
 const ro=new ResizeObserver(garland);ro.observe($("#garland"));
 }
 </script></body></html>
